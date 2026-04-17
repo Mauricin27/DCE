@@ -1,0 +1,267 @@
+* {
+  font-family: 'Nunito', sans-serif;
+}
+
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 8px;
+  margin-top: -5px;
+}
+
+.chat-topo {
+  display: flex;
+  align-items: center;
+  padding: 27px;
+  background: linear-gradient(to bottom, #204da6, #266bb0);
+  position: relative;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.btn-voltar {
+  background: none;
+  border: none;
+  font-size: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  color: rgb(250, 248, 248);
+  background-color: #4985c2;
+  padding: 5px 5px;
+  border-radius: 20%;
+}
+
+.btn-voltar:hover {
+   transform: scale(1.05);
+}
+
+/* USUÁRIO CENTRAL */
+.usuario-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  color: rgb(250, 248, 248);
+}
+
+/* AVATAR MAIOR */
+.avatar-usuario {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+}
+
+/* BOTÃO SETA */
+.btn-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  transition: transform 0.3s ease;
+  color: rgb(250, 248, 248);
+}
+
+/* ANIMAÇÃO */
+.btn-toggle.open {
+  transform: rotate(180deg);
+}
+
+/* MENU CENTRALIZADO */
+.menu-identificacao {
+  position: absolute;
+  top: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  animation: slideDown 0.2s ease;
+}
+
+.menu-identificacao button {
+  padding: 6px 12px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.menu-identificacao button:hover {
+  background-color: #7d8ad2;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ÁREA DO CHAT */
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #f8f6f6;
+}
+
+.chat-header-atendente {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+}
+
+.nome-atendente-chat {
+  color: #202020;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  background: #ccc;
+  border-radius: 50%;
+}
+
+.status {
+  font-size: 12px;
+  color: rgb(24, 164, 108);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: rgb(24, 164, 108);
+  display: inline-block;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+/* MENSAGENS */
+.chat-mensagens {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-info-quem {
+  max-width: 65%;
+  padding: 4px 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  word-break: break-word;
+}
+
+.chat-info-quem div {
+  font-weight: 400;
+}
+
+.nome-msg {
+  font-weight: 700;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.chat-info-quem.atendente {
+  background-color: #faf9f9;
+  align-self: flex-start;
+  font-weight: 700;
+  color: #202020;
+  border-radius: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.chat-info-quem.atendente .hora-msg {
+  font-size: 11px;
+  font-weight: 400;
+  color: #3d3d3d;
+  margin-top: 4px;
+}
+
+.chat-info-quem.aluno {
+  background-color: #4a8dda;
+  align-self: flex-end;
+  font-weight: 700;
+  color: rgb(246, 246, 246);
+  border-radius: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.chat-info-quem.aluno .hora-msg {
+  font-size: 11px;
+  font-weight: 400;
+  color: rgb(246, 246, 246);
+  margin-top: 6px;
+}
+
+/* INPUT */
+.chat-input {
+  display: flex;
+  justify-content: center; 
+  padding: 10px;
+  background-color: #f8f6f6;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+
+}
+
+.input-wrapper {
+  position: relative;
+  width: 70%;
+}
+
+.enviar-msg-chat-btn {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  transition: transform 0.15s ease;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 14px 45px 14px 14px; 
+  border-radius: 15px;
+  font-size: 14px;
+  border: none;
+  outline: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.btn-send {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-send:hover {
+  transform: translateY(-50%) scale(1.2);
+}
+
+.btn-send:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
