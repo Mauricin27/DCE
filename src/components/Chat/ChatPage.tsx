@@ -13,17 +13,23 @@ type Props = {
 
 export default function ChatPage({ setPagina }: Props) {
   const [chatSelecionado, setChatSelecionado] = useState<any>(null);
+  const [busca, setBusca] = useState("");
+  const [filtro, setFiltro] = useState("todos");
 
   return (
-    <div className="chat-pagina">
+    <div className="chat-page-container">
       <SideBar setPagina={setPagina} />
 
-      <div className="chat-conteudo">
+      <div className="chat-main-content">
         {!chatSelecionado ? (
           <>
-            <ChatHeader />
-            <ChatFilters />
-            <ChatList onSelectChat={setChatSelecionado} />
+            <ChatHeader busca={busca} setBusca={setBusca} />
+            <ChatFilters filtro={filtro} setFiltro={setFiltro} />
+            <ChatList
+              onSelectChat={setChatSelecionado}
+              busca={busca}
+              filtro={filtro}
+            />
           </>
         ) : (
           <ChatWindow
@@ -35,3 +41,5 @@ export default function ChatPage({ setPagina }: Props) {
     </div>
   );
 }
+//
+//

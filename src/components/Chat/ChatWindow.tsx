@@ -1,10 +1,16 @@
 import { useState, useRef, useEffect } from "react";
 import "../../css/ChatWindow.css";
 import avatarUsuario from "../../assets/avatar.png";
-import Plane from "../../assets/p2.png";
+import Plane from "../../assets/PLANE1.png";
+
+type Chat = {
+  id: number;
+  assunto: string;
+  ultimaMensagem: string;
+};
 
 type Props = {
-  chat: any;
+  chat: Chat;
   onBack: () => void;
 };
 
@@ -28,7 +34,8 @@ export default function ChatWindow({ chat, onBack }: Props) {
   const [abrirMenu, setAbrirMenu] = useState(false);
 
   const enviarMensagem = () => {
-    if (!input.trim()) return;
+    const textoLimpo = input.trim();
+    if (!textoLimpo) return;
 
     const horaAtual = new Date().toLocaleTimeString([], {
       hour: "2-digit",
@@ -38,8 +45,8 @@ export default function ChatWindow({ chat, onBack }: Props) {
     setMensagens(prev => [
       ...prev,
       {
-        id: Date.now(),
-        texto: input,
+        id: Date.now() + Math.random(),
+        texto: textoLimpo,
         remetente: "aluno",
         hora: horaAtual
       }
@@ -55,24 +62,20 @@ export default function ChatWindow({ chat, onBack }: Props) {
   return (
     <div className="chat-container">
 
-      {/* TOPO SEPARADO */}
       <div className="chat-topo-container">
-
         <div className="chat-topo">
 
           <button className="btn-voltar" onClick={onBack}>
-            ⬅
+            🡨
           </button>
 
           <div className="usuario-info">
-
             <img src={avatarUsuario} className="avatar-usuario" />
 
             <span>
               {tipoUsuario === "gustavo" ? "Gustavo" : "Anônimo"}
             </span>
 
-            {/* BOTÃO SETA */}
             <button
               className={`btn-toggle ${abrirMenu ? "open" : ""}`}
               onClick={() => setAbrirMenu(!abrirMenu)}
@@ -97,21 +100,21 @@ export default function ChatWindow({ chat, onBack }: Props) {
                 </button>
               </div>
             )}
-
           </div>
 
         </div>
-
       </div>
 
-      {/* ÁREA DE MENSAGENS */}
       <div className="chat-area">
 
         <div className="chat-header-atendente">
           <div className="avatar"></div>
 
           <div>
-            <strong className="nome-atendente-chat">Davi Jesus</strong>
+            <strong className="nome-atendente-chat">
+              {chat.assunto}
+            </strong>
+
             <div className="status online">
               <span className="dot"></span>
               Online
@@ -120,33 +123,46 @@ export default function ChatWindow({ chat, onBack }: Props) {
         </div>
 
         <div className="chat-mensagens">
-
           {mensagens.map(msg => (
             <div key={msg.id} className={`chat-info-quem ${msg.remetente}`}>
+              
               <span className="nome-msg">
                 {msg.remetente === "atendente"
-                  ? "Davi"
+                  ? "Atendente"
                   : tipoUsuario === "gustavo"
                   ? "Gustavo"
                   : "Anônimo"}
               </span>
+
               <div>{msg.texto}</div>
+
               <span className="hora-msg">{msg.hora}</span>
             </div>
           ))}
+
           <div ref={bottomRef}></div>
         </div>
 
       </div>
 
-      {/* INPUT */}
       <div className="chat-input">
         <div className="input-wrapper">
+
           <input
+            className="input-chat-conversa-dce"
             value={input}
             onChange={(e) => setInput(e.target.value)}
+
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                enviarMensagem();
+              }
+            }}
+
             placeholder="Digite uma mensagem..."
           />
+
           <button className="btn-send" onClick={enviarMensagem}>
             <img src={Plane} alt="plane" className="enviar-msg-chat-btn" />
           </button>

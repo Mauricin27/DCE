@@ -6,15 +6,21 @@ type Props = {
 
 export default function SideBar({ setPagina }: Props) {
   return (
-    <div className="menu-lateral-chat">
+    <div className="chat-sidebar-container">
       <h2>DCE</h2>
 
-      <nav>
-        <button onClick={() => setPagina("chat")}>
+      <nav className="chat-sidebar-nav">
+        <button
+          className="chat-sidebar-btn"
+          onClick={() => setPagina("chat")}
+        >
           CHAT
         </button>
 
-        <button onClick={() => setPagina("carteirinha")}>
+        <button
+          className="chat-sidebar-btn"
+          onClick={() => setPagina("carteirinha")}
+        >
           Carteirinha
         </button>
       </nav>

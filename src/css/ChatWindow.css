@@ -8,32 +8,32 @@
   height: 100%;
   border-radius: 8px;
   margin-top: -5px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  background: #f4f0f0;
 }
 
 .chat-topo {
   display: flex;
   align-items: center;
-  padding: 27px;
-  background: linear-gradient(to bottom, #204da6, #266bb0);
+  padding: 12px;
+  background-color: #ffffff;
   position: relative;
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
+  border-radius: 3px;
 }
 
 .btn-voltar {
   background: none;
   border: none;
-  font-size: 25px;
+  font-size: 28px;
   font-weight: bold;
   cursor: pointer;
-  color: rgb(250, 248, 248);
-  background-color: #4985c2;
+  color: rgb(13, 13, 13);
   padding: 5px 5px;
   border-radius: 20%;
 }
 
 .btn-voltar:hover {
-   transform: scale(1.05);
+   transform: scale(1.2);
 }
 
 /* USUÁRIO CENTRAL */
@@ -46,7 +46,8 @@
   left: 50%;
   transform: translateX(-50%);
   padding: 6px 12px;
-  color: rgb(250, 248, 248);
+  color: rgb(33, 33, 33);
+  text-transform: uppercase;
 }
 
 /* AVATAR MAIOR */
@@ -63,7 +64,7 @@
   cursor: pointer;
   font-size: 12px;
   transition: transform 0.3s ease;
-  color: rgb(250, 248, 248);
+  color: rgb(28, 28, 28);
 }
 
 /* ANIMAÇÃO */
@@ -113,7 +114,9 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: #f8f6f6;
+  background-color: #ffffff;
+  margin-top: 3px;
+  border-radius: 3px;
 }
 
 .chat-header-atendente {
@@ -179,28 +182,29 @@
 }
 
 .chat-info-quem.atendente {
-  background-color: #faf9f9;
+  background: #f7f7f8;
   align-self: flex-start;
   font-weight: 700;
-  color: #202020;
+  color: #101010;
   border-radius: 16px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgb(221, 219, 219);
+  box-shadow:  2px 2px rgba(0, 0, 0, 0.1);
 }
 
 .chat-info-quem.atendente .hora-msg {
   font-size: 11px;
   font-weight: 400;
-  color: #3d3d3d;
+  color: #1f1f1f;
   margin-top: 4px;
 }
 
 .chat-info-quem.aluno {
-  background-color: #4a8dda;
+  background: linear-gradient(to left, #5B2DA8, #734ec9);
+  color: #fff;
   align-self: flex-end;
   font-weight: 700;
-  color: rgb(246, 246, 246);
   border-radius: 16px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  box-shadow:  2px 2px rgba(0, 0, 0, 0.1);
 }
 
 .chat-info-quem.aluno .hora-msg {
@@ -213,22 +217,22 @@
 /* INPUT */
 .chat-input {
   display: flex;
-  justify-content: center; 
-  padding: 10px;
-  background-color: #f8f6f6;
-  border-bottom-left-radius: 8px;
-  border-bottom-right-radius: 8px;
-
+  justify-content: center;
+  padding: 15px 15px;
+  background: white;
+  border-radius: 3px;
+  position: relative;
+  margin-top: 1px;
 }
 
 .input-wrapper {
   position: relative;
-  width: 70%;
+  width: 60%;
 }
 
 .enviar-msg-chat-btn {
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
   transition: transform 0.15s ease;
 }
@@ -237,10 +241,10 @@
   width: 100%;
   padding: 14px 45px 14px 14px; 
   border-radius: 15px;
+  background: #fcfcfc;
+  border: 1px solid rgb(221, 219, 219);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.221);
   font-size: 14px;
-  border: none;
-  outline: none;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .btn-send {
@@ -258,10 +262,7 @@
 }
 
 .btn-send:hover {
-  transform: translateY(-50%) scale(1.2);
+  transform: translateY(-50%) scale(1.05);
 }
 
-.btn-send:active {
-  transform: translateY(-50%) scale(0.95);
-}
 
